@@ -6,7 +6,7 @@ import { fadeInUp } from "@/app/lib/animations";
 import { RefObject } from "react";
 
 type Props = {
-  heroRef: RefObject<HTMLDivElement>;
+  heroRef: RefObject<HTMLDivElement | null>; // ✅ FIXED
 };
 
 export default function Hero({ heroRef }: Props) {
@@ -29,7 +29,10 @@ export default function Hero({ heroRef }: Props) {
         style={{ y: nameY, opacity: nameOpacity }}
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 0.7, y: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
+        transition={{
+          duration: 1,
+          ease: [0.16, 1, 0.3, 1], // ✅ FIXED
+        }}
         className="
           absolute inset-0
           flex items-start justify-between
@@ -70,7 +73,10 @@ export default function Hero({ heroRef }: Props) {
           initial={{ opacity: 0, scale: 0.94 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: false }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{
+            duration: 1,
+            ease: [0.16, 1, 0.3, 1], // ✅ FIXED
+          }}
           className="flex justify-center z-20"
         >
           <div className="relative w-72 h-96 md:w-80 md:h-[26rem] bg-neutral-900 rounded-xl overflow-hidden shadow-2xl">
