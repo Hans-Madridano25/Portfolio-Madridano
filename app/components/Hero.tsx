@@ -6,7 +6,7 @@ import { fadeInUp } from "@/app/lib/animations";
 import { RefObject } from "react";
 
 type Props = {
-  heroRef: RefObject<HTMLDivElement | null>; // ✅ FIXED
+  heroRef: RefObject<HTMLDivElement | null>;
 };
 
 export default function Hero({ heroRef }: Props) {
@@ -27,11 +27,11 @@ export default function Hero({ heroRef }: Props) {
       {/* SPLIT NAME — DO NOT TOUCH */}
       <motion.div
         style={{ y: nameY, opacity: nameOpacity }}
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 0.7, y: 0 }}
         transition={{
-          duration: 1,
-          ease: [0.16, 1, 0.3, 1], // ✅ FIXED
+          duration: 1.6,
+          ease: [0.22, 1, 0.36, 1], // smoother cinematic ease
         }}
         className="
           absolute inset-0
@@ -58,6 +58,7 @@ export default function Hero({ heroRef }: Props) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: false }}
+          transition={{ delay: 0.2 }}
           className="space-y-6"
         >
           <p className="uppercase text-sm tracking-widest text-white/60">
@@ -70,14 +71,15 @@ export default function Hero({ heroRef }: Props) {
 
         {/* CENTER IMAGE */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.92, y: 30 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: false }}
           transition={{
-            duration: 1,
-            ease: [0.16, 1, 0.3, 1], // ✅ FIXED
+            duration: 1.4,
+            delay: 0.35,
+            ease: [0.22, 1, 0.36, 1],
           }}
-          className="flex justify-center z-20"
+          className="flex justify-center z-20 -translate-y-12"
         >
           <div className="relative w-72 h-96 md:w-80 md:h-[26rem] bg-neutral-900 rounded-xl overflow-hidden shadow-2xl">
             <Image
@@ -90,12 +92,13 @@ export default function Hero({ heroRef }: Props) {
           </div>
         </motion.div>
 
-        {/* RIGHT TEXT — LOWERED & ALIGNED */}
+        {/* RIGHT TEXT */}
         <motion.div
           variants={fadeInUp}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: false }}
+          transition={{ delay: 0.5 }}
           className="space-y-6 text-right mt-10"
         >
           <p className="text-white/70 leading-relaxed max-w-sm ml-auto">
@@ -104,8 +107,9 @@ export default function Hero({ heroRef }: Props) {
 
           <motion.a
             href="#contact"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 180, damping: 14 }}
             className="
               inline-block
               px-8 py-3
@@ -116,7 +120,6 @@ export default function Hero({ heroRef }: Props) {
               tracking-wide
               shadow-lg
               hover:bg-yellow-300
-              transition
             "
           >
             Get in Touch
