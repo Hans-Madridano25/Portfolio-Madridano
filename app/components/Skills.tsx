@@ -1,42 +1,38 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { glass, section, title, subtitle, orb } from "@/app/lib/ui";
-
-const skills = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Framer Motion",
-  "Supabase",
-  "Expo",
-  "Figma",
+const skillGroups = [
+  {
+    title: "Web",
+    skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
+    title: "Application",
+    skills: ["Expo"],
+  },
+  {
+    title: "Tools & platforms",
+    skills: ["Figma", "Supabase", "Django", "Framer Motion"],
+  },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className={section}>
-      <div className={`${orb} -top-20 right-10 w-80 h-80 bg-emerald-400`} />
+    <section id="skills" className="content-section" aria-labelledby="skills-title">
+      <div className="content-wrap">
+        <header className="section-heading">
+          <span className="section-kicker">03 / Toolkit</span>
+          <h2 id="skills-title">The tools I use to bring ideas to life.</h2>
+          <p>A growing set of technologies for building thoughtful web and mobile applications.</p>
+        </header>
 
-      <div className="max-w-6xl mx-auto">
-        <h2 className={title}>Skills</h2>
-        <p className={subtitle}>
-          Technologies and tools I use to build modern applications.
-        </p>
-
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {skills.map((skill, i) => (
-            <motion.div
-              key={skill}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`${glass} p-4 text-center text-sm`}
-            >
-              {skill}
-            </motion.div>
+        <div className="skills-grid">
+          {skillGroups.map((group) => (
+            <section className="skills-panel glass-panel" key={group.title} aria-label={group.title}>
+              <h3 className="skills-label">{group.title}</h3>
+              <ul className="skill-list">
+                {group.skills.map((skill) => (
+                  <li className="skill-chip" key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </div>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { isIndexableDeployment, site } from "./lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,26 +17,55 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hanzo Madridano | Portfolio",
-  description: "Web & App Developer Portfolio",
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    url: site.url,
+  },
+  twitter: {
+    card: "summary",
+    title: site.title,
+    description: site.description,
+  },
+  robots: {
+    index: isIndexableDeployment,
+    follow: isIndexableDeployment,
+    googleBot: {
+      index: isIndexableDeployment,
+      follow: isIndexableDeployment,
+    },
+  },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await connection();
+
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body
         className={`
           ${inter.variable}
           ${jetbrains.variable}
           antialiased
-          bg-background
-          text-foreground
         `}
       >
+        <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
       </body>
     </html>

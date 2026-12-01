@@ -1,130 +1,83 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-import { fadeInUp } from "@/app/lib/animations";
-import { RefObject } from "react";
 
-type Props = {
-  heroRef: RefObject<HTMLDivElement | null>;
-};
+const menuItems = [
+  { number: "01", label: "Selected work", detail: "Projects & collaborations", href: "#projects" },
+  { number: "02", label: "About me", detail: "Background & approach", href: "#about" },
+  { number: "03", label: "My toolkit", detail: "Skills & technologies", href: "#skills" },
+];
 
-export default function Hero({ heroRef }: Props) {
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const nameY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const nameOpacity = useTransform(scrollYProgress, [0, 1], [0.7, 0.5]);
-
+export default function Hero() {
   return (
-    <section
-      id="home"
-      ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center px-8 pt-40 overflow-hidden"
-    >
-      {/* SPLIT NAME — DO NOT TOUCH */}
-      <motion.div
-        style={{ y: nameY, opacity: nameOpacity }}
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 0.7, y: 0 }}
-        transition={{
-          duration: 1.6,
-          ease: [0.22, 1, 0.36, 1], // smoother cinematic ease
-        }}
-        className="
-          absolute inset-0
-          flex items-start justify-between
-          pt-[21rem] md:pt-[19rem]
-          px-10
-          text-[13vw] md:text-[11vw]
-          font-extrabold tracking-[-0.05em]
-          text-yellow-400
-          select-none pointer-events-none
-          z-0
-        "
-      >
-        <span className="leading-none translate-x-25">ZEDY</span>
-        <span className="leading-none -translate-x-15">HANS</span>
-      </motion.div>
-
-      {/* CONTENT */}
-      <div className="relative z-10 max-w-6xl w-full grid grid-cols-1 md:grid-cols-3 gap-10 items-center">
-        
-        {/* LEFT TEXT */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false }}
-          transition={{ delay: 0.2 }}
-          className="space-y-6"
-        >
-          <p className="uppercase text-sm tracking-widest text-white/60">
-            Web & App Developer
+    <section id="home" className="hero-section" aria-labelledby="hero-title">
+      <div className="hero-inner">
+        <div className="hero-copy hero-enter">
+          <span className="eyebrow"><span className="live-dot" /> Portfolio · 2026</span>
+          <h1 className="hero-title" id="hero-title">
+            <span>Zedy Hans</span>
+            <span className="hero-title-accent">Madridano.</span>
+          </h1>
+          <p className="hero-role">Web &amp; App Developer</p>
+          <p className="hero-description">
+            Information Technology student crafting thoughtful digital
+            experiences for the web and mobile.
           </p>
-          <p className="text-white/80 leading-relaxed max-w-sm">
-            I design and build clean, modern, and functional digital experiences.
-          </p>
-        </motion.div>
+          <div className="hero-actions">
+            <a className="button-primary" href="#projects">
+              Explore selected work <span aria-hidden="true">↗</span>
+            </a>
+            <a className="button-quiet" href="#contact">
+              Get in touch <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div className="scroll-hint"><span className="scroll-line" /> Scroll to explore</div>
+        </div>
 
-        {/* CENTER IMAGE */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 30 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: false }}
-          transition={{
-            duration: 1.4,
-            delay: 0.35,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="flex justify-center z-20 -translate-y-12"
-        >
-          <div className="relative w-72 h-96 md:w-80 md:h-[26rem] bg-neutral-900 rounded-xl overflow-hidden shadow-2xl">
+        <div className="profile-card glass-panel hero-enter hero-enter-delayed">
+          <div className="profile-photo">
             <Image
               src="/meyan.jpg"
-              alt="Zedy Hans"
+              alt="Portrait of Zedy Hans Madridano"
               fill
-              className="object-cover"
               priority
+              loading="eager"
+              sizes="(max-width: 720px) 42vw, (max-width: 1020px) 34vw, 26vw"
+              className="profile-image"
             />
+            <span className="profile-index">PROFILE / ZH-01</span>
+            <div className="profile-label">
+              <small>Information Technology · 4th year</small>
+              <strong>Zedy Hans V. Madridano</strong>
+            </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* RIGHT TEXT */}
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false }}
-          transition={{ delay: 0.5 }}
-          className="space-y-6 text-right mt-10"
-        >
-          <p className="text-white/70 leading-relaxed max-w-sm ml-auto">
-            Creating thoughtful interfaces backed by solid development skills.
-          </p>
-
-          <motion.a
-            href="#contact"
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.96 }}
-            transition={{ type: "spring", stiffness: 180, damping: 14 }}
-            className="
-              inline-block
-              px-8 py-3
-              rounded-full
-              bg-yellow-400
-              text-black
-              font-semibold
-              tracking-wide
-              shadow-lg
-              hover:bg-yellow-300
-            "
-          >
-            Get in Touch
-          </motion.a>
-        </motion.div>
+        <aside className="hero-menu-column hero-enter hero-enter-later" aria-label="Portfolio shortcuts">
+          <div className="menu-card glass-panel">
+            <div className="menu-card-heading">
+              <div>
+                <h2>Explore</h2>
+                <p>A few good places to start</p>
+              </div>
+              <span className="menu-chip">INDEX 01</span>
+            </div>
+            <div className="menu-options">
+              {menuItems.map((item) => (
+                <a className="menu-option" href={item.href} key={item.number}>
+                  <span className="menu-number">{item.number}</span>
+                  <span>
+                    <strong>{item.label}</strong>
+                    <small>{item.detail}</small>
+                  </span>
+                  <span className="menu-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+            <div className="menu-footer">
+              <span>Make yourself at home</span>
+              <span>Scroll / Select</span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

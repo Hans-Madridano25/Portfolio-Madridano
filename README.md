@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zedy Hans Madridano — Portfolio
 
-## Getting Started
+A responsive Next.js portfolio for sharing background, selected work, skills, and contact information.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+- Node.js 22.13 or newer
+- pnpm 10.14.0
+
+## Run locally
+
+```powershell
+pnpm install --frozen-lockfile
+Copy-Item .env.example .env.local
+# Set NEXT_PUBLIC_SITE_URL to the local address or leave it at http://localhost:3000
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Stop the server with `Ctrl+C` before starting another copy.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validate and build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+pnpm lint
+pnpm typecheck
+pnpm audit
+pnpm build
+pnpm start
+```
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Import the Git repository into Vercel.
+2. Set **Root Directory** to `portfolio`.
+3. Use Node.js 22.x and pnpm 10.14.0.
+4. Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS URL for the production site.
+5. Deploy. Vercel supplies `VERCEL_URL` for preview builds; previews are marked `noindex`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`NEXT_PUBLIC_CONTACT_EMAIL` is the published contact address, not a secret. It defaults to the address currently provided by the site owner. Update it in the deployment environment if needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Security and privacy
 
-## Deploy on Vercel
+- The application has no API routes, database, analytics, or third-party runtime scripts.
+- Contact uses a `mailto:` link. It opens the visitor’s configured email app; this site does not collect or store message data.
+- A per-request nonce Content Security Policy is applied through `proxy.ts`; additional browser security headers are configured in `next.config.ts`.
+- Production dependencies are pinned by `pnpm-lock.yaml`. Run `pnpm audit` before deployment and after dependency changes.
+- Keep `.env.local` and all real secrets out of version control. Only public, browser-visible configuration should use the `NEXT_PUBLIC_` prefix.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project details for private work are intentionally limited. The certificates section is omitted until the owner supplies the exact credentials to publish.
