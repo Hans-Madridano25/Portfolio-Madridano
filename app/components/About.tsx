@@ -1,40 +1,41 @@
 const highlights = [
-  { title: "Focus", detail: "Web and mobile application development" },
-  { title: "Approach", detail: "Clear design, structured code, practical solutions" },
-  { title: "Currently", detail: "Fourth-year BS Information Technology student" },
+  { title: "Today", detail: "System Developer & Full-Stack Web Developer at CRDC" },
+  { title: "Strength", detail: "Turning day-to-day needs into practical digital tools" },
+  { title: "Working style", detail: "Curious, collaborative, and attentive to the details" },
 ];
 
 export default function About() {
   return (
     <section id="about" className="content-section" aria-labelledby="about-title">
       <div className="content-wrap">
-        <header className="section-heading">
-          <span className="section-kicker">01 / About</span>
-          <h2 id="about-title">Building with purpose. Learning with intent.</h2>
-          <p>A little context behind the person, the process, and what I’m working toward.</p>
+        <header className="section-heading" data-reveal>
+          <span className="section-kicker">04 / A little about me</span>
+          <h2 id="about-title">A developer who likes making work feel simpler.</h2>
+          <p>Good software should be useful, considered, and easy to live with.</p>
         </header>
 
         <div className="about-grid">
-          <div className="about-copy">
+          <div className="about-copy" data-reveal>
             <p>
-              I’m <strong>Zedy Hans V. Madridano</strong>, a fourth-year
-              Information Technology student focused on web and app development.
+              I’m <strong>Zedy Hans V. Madridano</strong>, a fresh Information
+              Technology graduate working in software development.
             </p>
             <p>
-              I enjoy turning ideas into clean, functional, and user-centered
-              digital experiences. I value clarity in design, structure in code,
-              and building systems that are practical and maintainable.
+              At Cotta Realty &amp; Development Corporation, I work as a system
+              developer and full-stack web developer within the company’s sole
+              IT department. The role keeps me close to real operational needs:
+              understand the problem, make a useful solution, and support it.
             </p>
             <p>
-              I’m continuously learning through hands-on projects, exploring
-              modern tools, and improving my workflow to better understand
-              real-world development challenges.
+              My path also includes an on-the-job training placement at One Food
+              Group. Across both settings, I’ve learned to value clear
+              communication as much as clean code.
             </p>
           </div>
 
           <dl className="about-timeline">
             {highlights.map((item, index) => (
-              <div className="info-card glass-panel" key={item.title}>
+              <div className="info-card glass-panel" key={item.title} data-reveal>
                 <dt>
                   <span>Profile / 0{index + 1}</span>
                   <strong>{item.title}</strong>

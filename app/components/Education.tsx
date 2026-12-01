@@ -1,41 +1,26 @@
 import Image from "next/image";
-
-const schools = [
-  {
-    id: "enverga",
-    title: "Manuel S. Enverga University Foundation",
-    subtitle: "BS Information Technology · Mobile Web & App Development",
-    years: "2022 — Present",
-    description:
-      "Strengthening my technical foundation through web and application projects, problem-solving, and a steady development workflow.",
-    image: "/enverga.jpg",
-    logo: "/eulogo.png",
-  },
-  {
-    id: "sja",
-    title: "St. Joseph Academy of Sariaya, Quezon",
-    subtitle: "Kindergarten · Elementary · Junior High · Senior High (HUMSS)",
-    years: "2008 — 2022",
-    description:
-      "Built a foundation in communication, critical thinking, and understanding people—skills I bring to user-focused digital experiences.",
-    image: "/sja.jpg",
-    logo: "/sjalogo.png",
-  },
-];
+import Link from "next/link";
+import { education } from "@/app/lib/education";
 
 export default function Education() {
   return (
     <section id="education" className="content-section" aria-labelledby="education-title">
       <div className="content-wrap">
-        <header className="section-heading">
-          <span className="section-kicker">04 / Education</span>
-          <h2 id="education-title">The places that shaped how I think.</h2>
+        <header className="section-heading" data-reveal>
+          <span className="section-kicker">06 / Education</span>
+          <h2 id="education-title">The foundations behind the work.</h2>
           <p>Experiences that continue to influence how I analyze, communicate, and build.</p>
         </header>
 
         <div className="education-grid">
-          {schools.map((school) => (
-            <article className="school-card glass-panel" key={school.id}>
+          {education.map((school) => (
+            <Link
+              className="school-card school-card-link"
+              href={`/education/${school.slug}`}
+              key={school.slug}
+              data-reveal
+              aria-label={`Read more about ${school.title}`}
+            >
               <div className="school-image">
                 <Image
                   src={school.image}
@@ -56,8 +41,11 @@ export default function Education() {
                 <h3>{school.title}</h3>
                 <p className="school-subtitle">{school.subtitle}</p>
                 <p>{school.description}</p>
+                <span className="school-card-action">
+                  Education details <span aria-hidden="true">↗</span>
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

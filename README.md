@@ -46,4 +46,4 @@ pnpm start
 - Production dependencies are pinned by `pnpm-lock.yaml`. Run `pnpm audit` before deployment and after dependency changes.
 - Keep `.env.local` and all real secrets out of version control. Only public, browser-visible configuration should use the `NEXT_PUBLIC_` prefix.
 
-Project details for private work are intentionally limited. The certificates section is omitted until the owner supplies the exact credentials to publish.
+Project details for private work are intentionally limited. Education and credential pages use resume-listed facts; certificate scans and issue dates can be added when available.

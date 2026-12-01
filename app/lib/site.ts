@@ -7,10 +7,14 @@ const vercelUrl = (
 
 export const site = {
   name: "Zedy Hans Madridano",
-  title: "Zedy Hans Madridano | Web & App Developer",
+  title: "Zedy Hans Madridano | System Developer & Full-Stack Web Developer",
   description:
-    "The portfolio of Zedy Hans Madridano, an Information Technology student focused on web and app development.",
+    "The portfolio of Zedy Hans Madridano, a system developer and full-stack web developer at Cotta Realty & Development Corporation.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "zedhansmadridano@gmail.com",
+  profileLinks: [
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/zedy-hans-madridano" },
+    { name: "GitHub", url: "https://github.com/Hans-Madridano25" },
+  ],
   url: configuredUrl || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000"),
 };
 

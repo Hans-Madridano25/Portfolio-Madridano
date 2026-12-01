@@ -21,7 +21,7 @@ export default function Navbar() {
           setActiveSection(visibleSection.target.id);
         }
       },
-      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.1, 0.5, 1] },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.1, 0.5, 1] },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -29,30 +29,30 @@ export default function Navbar() {
   }, []);
 
   return (
-    <div className="topbar-wrap">
-      <nav className="topbar glass-panel" aria-label="Main navigation">
-        <a className="brand-lockup" href="#home" aria-label="Zedy Hans, home">
-          <span className="brand-mark" aria-hidden="true">ZH</span>
-          <span>
-            <span className="brand-name">Zedy Hans</span>
-            <span className="brand-caption">Web &amp; App Developer</span>
-          </span>
-        </a>
-
-        <ul className="nav-list">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                aria-current={activeSection === item.id ? "location" : undefined}
-                className={`nav-link ${activeSection === item.id ? "nav-link-active" : ""}`}
-              >
-                {item.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <nav className="orbit-nav" aria-label="Portfolio sections">
+      <a className="orbit-brand" href="#home" aria-label="Zedy Hans, home">
+        <span className="orbit-ring orbit-ring-one" />
+        <span className="orbit-ring orbit-ring-two" />
+        <span className="orbit-core">ZH</span>
+      </a>
+      <span className="orbit-nav-label">Navigate</span>
+      <ul className="orbit-nav-list">
+        {navItems.map((item, index) => (
+          <li key={item.id}>
+            <a
+              href={`#${item.id}`}
+              aria-label={item.name}
+              aria-current={activeSection === item.id ? "location" : undefined}
+              className={`orbit-nav-link ${activeSection === item.id ? "is-active" : ""}`}
+            >
+              <span className="orbit-nav-index">0{index + 1}</span>
+              <span className="orbit-nav-name">{item.name}</span>
+              <span className="orbit-nav-dot" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <span className="orbit-nav-footer">Scroll to explore</span>
+    </nav>
   );
 }
